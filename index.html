@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#f7c9d8" />
+<link rel="manifest" href="manifest.json" />
+<title>Daily — Calorie & Weight Log</title>
+<style>
+:root{--bg:#fff7fa;--card:#ffffff;--text:#4c2d3c;--muted:#9b7183;--line:#f1d9e3;--accent:#d86b98;--accent2:#f3b6ca;--soft:#fdeaf1;--gold:#b98b47}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff9fb 0%,#fff3f7 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}button,input,select{font:inherit}.wrap{max-width:760px;margin:0 auto;padding:env(safe-area-inset-top) 16px calc(90px + env(safe-area-inset-bottom))}.hero{padding:22px 6px 14px;text-align:center}.faithmark{font-family:Georgia,serif;color:var(--gold);font-size:27px;margin-bottom:2px}.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:38px;line-height:1;margin:0 0 7px;color:#8f3f63;letter-spacing:-.5px}.hero p{margin:0;color:var(--muted)}.verse{margin:12px auto 0;max-width:440px;padding:10px 14px;background:rgba(255,255,255,.72);border:1px solid #f2d8e3;border-radius:999px;font-family:Georgia,serif;font-size:13px;color:#7b5365}.verse span{white-space:nowrap;color:var(--gold)}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:sticky;top:0;background:rgba(255,247,250,.92);backdrop-filter:blur(14px);padding:10px 0;z-index:5}.tab{border:1px solid #f1d9e3;border-radius:15px;padding:11px 8px;background:var(--soft);color:#8b5870;font-weight:700}.tab.active{background:linear-gradient(135deg,#db739d,#c95586);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(201,85,134,.18)}.panel{display:none}.panel.active{display:block}.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:24px;padding:18px;margin:12px 0;box-shadow:0 8px 24px rgba(147,76,106,.06)}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.metric{font-size:30px;font-weight:800;color:#8f3f63}.label{font-size:13px;color:var(--muted);margin-bottom:5px;font-weight:650}.biginput{width:100%;border:1px solid var(--line);border-radius:17px;padding:14px;background:#fffafd;font-size:18px;color:var(--text);outline:none}.biginput:focus{border-color:#e7a5bf;box-shadow:0 0 0 3px #fde3ed}.btn{width:100%;border:0;border-radius:17px;padding:14px;background:linear-gradient(135deg,#dc78a0,#c95384);color:white;font-weight:750;box-shadow:0 5px 14px rgba(201,83,132,.16)}.btn.secondary{background:var(--soft);color:#8a536d;box-shadow:none}.food-item{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.food-item:last-child{border-bottom:0}.small{font-size:13px;color:var(--muted)}.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;background:#fff0f6;color:#9c5d78;font-size:13px;border:1px solid var(--line)}.summarygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.summarybox{background:linear-gradient(180deg,#fffafd,#fff5f9);border:1px solid var(--line);border-radius:18px;padding:14px}.chart{width:100%;height:180px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar .btn{width:auto;padding:11px 14px}.danger{background:#fff0f3!important;color:#b33e63!important}.watergrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.waterbtn{border:1px solid var(--line);background:#fff8fb;color:#995d77;border-radius:14px;padding:12px 6px;font-weight:650}.notice{font-size:13px;color:var(--muted);line-height:1.45}.footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}.footer:before{content:'♡  ✝︎  ♡';display:block;color:#c68ba3;font-size:15px;margin-bottom:5px}.empty{color:var(--muted);padding:18px 0;text-align:center}@media(max-width:430px){.hero h1{font-size:34px}.verse{font-size:12px}.tab{font-size:13px;padding:10px 5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><div class="faithmark">✝︎</div><h1>Daily Grace</h1><p>Your forever calorie, weight & water log.</p><div class="verse">“She is clothed with strength and dignity.” <span>— Proverbs 31:25</span></div></div>
+  <div class="tabs">
+    <button class="tab active" data-tab="today">Today</button>
+    <button class="tab" data-tab="history">History</button>
+    <button class="tab" data-tab="trends">Trends</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </div>
+
+  <section id="today" class="panel active">
+    <div class="card">
+      <div class="label" id="todayDate"></div>
+      <div class="summarygrid">
+        <div class="summarybox"><div class="label">Calories</div><div class="metric" id="todayCalories">0</div></div>
+        <div class="summarybox"><div class="label">Morning weight</div><div class="metric" id="todayWeight">—</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Morning weigh-in</div>
+      <div class="row"><input id="weightInput" class="biginput" type="number" step="0.1" placeholder="e.g. 201.4"/><button class="btn" id="saveWeight">Save</button></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Add food</div>
+      <input id="foodName" class="biginput" placeholder="What did you have?" />
+      <div class="row" style="margin-top:10px"><input id="foodCalories" class="biginput" type="number" placeholder="Calories"/><button class="btn" id="addFood">Add</button></div>
+      <div class="notice" style="margin-top:10px">Tip: tell ChatGPT what you ate, let it estimate the calories, then enter the result here. A future connected version can automate this.</div>
+      <div id="foodList"></div>
+    </div>
+
+    <div class="card">
+      <div class="row"><div><div class="label">Water</div><div class="metric"><span id="waterOz">0</span> oz</div></div><div class="pill"><span id="waterCups">0</span> cups</div></div>
+      <div class="watergrid" style="margin-top:12px">
+        <button class="waterbtn" data-water="8">+8 oz</button><button class="waterbtn" data-water="12">+12 oz</button><button class="waterbtn" data-water="16">+16 oz</button><button class="waterbtn" data-water="20">+20 oz</button>
+      </div>
+      <button class="btn secondary" id="undoWater" style="margin-top:10px">Undo last water</button>
+    </div>
+  </section>
+
+  <section id="history" class="panel">
+    <div class="card"><div class="label">Forever log</div><div id="historyList"></div></div>
+  </section>
+
+  <section id="trends" class="panel">
+    <div class="card">
+      <div class="toolbar"><button class="btn secondary range" data-range="7">7 days</button><button class="btn secondary range" data-range="30">30 days</button><button class="btn secondary range" data-range="365">Year</button><button class="btn secondary range" data-range="99999">All time</button></div>
+      <div class="summarygrid" style="margin-top:12px"><div class="summarybox"><div class="label">Avg calories/day</div><div class="metric" id="avgCalories">—</div></div><div class="summarybox"><div class="label">Weight change</div><div class="metric" id="weightChange">—</div></div></div>
+    </div>
+    <div class="card"><div class="label">Weight trend</div><canvas id="weightChart" class="chart"></canvas></div>
+    <div class="card"><div class="label">Calorie trend</div><canvas id="calChart" class="chart"></canvas></div>
+  </section>
+
+  <section id="settings" class="panel">
+    <div class="card"><div class="label">Daily calorie target (optional)</div><input id="calTarget" class="biginput" type="number" placeholder="e.g. 1600"/><button class="btn" id="saveSettings" style="margin-top:10px">Save settings</button></div>
+    <div class="card"><div class="label">Back up your forever log</div><div class="toolbar"><button class="btn secondary" id="exportBtn">Export backup</button><label class="btn secondary" style="cursor:pointer">Import backup<input id="importFile" type="file" accept="application/json" hidden></label></div><p class="notice">The app stores data on this device. Export a backup occasionally so you can restore it if you change phones or clear browser data.</p></div>
+    <div class="card"><div class="label">Water reminder note</div><p class="notice">iPhone web apps cannot reliably schedule background reminders by themselves without a notification service. ChatGPT reminders can handle the actual alerts while this app keeps the log.</p></div>
+    <div class="card"><button class="btn secondary danger" id="clearBtn">Erase all local data</button></div>
+  </section>
+  <div class="footer">Private by default — your log stays on this device unless you export it.</div>
+</div>
+<script>
+const KEY='daily_tracker_v1';
+const data=JSON.parse(localStorage.getItem(KEY)||'{"days":{},"settings":{}}');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const iso=(d=new Date())=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+const today=iso();
+function day(k=today){return data.days[k]||(data.days[k]={weight:null,foods:[],water:[]})}
+function fmtDate(k){return new Date(k+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
+function totalCal(d){return (d.foods||[]).reduce((s,f)=>s+(+f.calories||0),0)}
+function renderToday(){const d=day();document.getElementById('todayDate').textContent=fmtDate(today);document.getElementById('todayCalories').textContent=totalCal(d);document.getElementById('todayWeight').textContent=d.weight?d.weight+' lb':'—';document.getElementById('weightInput').value=d.weight||'';const w=(d.water||[]).reduce((a,b)=>a+b,0);document.getElementById('waterOz').textContent=w;document.getElementById('waterCups').textContent=(w/8).toFixed(w%8?1:0);const list=document.getElementById('foodList');list.innerHTML=(d.foods||[]).length?'':`<div class="empty">No food logged yet.</div>`;(d.foods||[]).forEach((f,i)=>{const el=document.createElement('div');el.className='food-item';el.innerHTML=`<div><strong>${escapeHtml(f.name)}</strong><div class="small">${f.time||''}</div></div><div>${f.calories} cal</div><button class="waterbtn" onclick="removeFood(${i})">×</button>`;list.appendChild(el)});save();}
+function escapeHtml(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+window.removeFood=i=>{day().foods.splice(i,1);renderAll()}
+document.getElementById('saveWeight').onclick=()=>{day().weight=parseFloat(document.getElementById('weightInput').value)||null;renderAll()}
+document.getElementById('addFood').onclick=()=>{const n=document.getElementById('foodName').value.trim(),c=parseInt(document.getElementById('foodCalories').value);if(!n||!Number.isFinite(c))return;day().foods.push({name:n,calories:c,time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})});document.getElementById('foodName').value='';document.getElementById('foodCalories').value='';renderAll()}
+document.querySelectorAll('[data-water]').forEach(b=>b.onclick=()=>{day().water.push(+b.dataset.water);renderAll()});document.getElementById('undoWater').onclick=()=>{day().water.pop();renderAll()}
+function renderHistory(){const keys=Object.keys(data.days).sort().reverse();const box=document.getElementById('historyList');box.innerHTML=keys.length?'':`<div class="empty">Your history will appear here.</div>`;keys.forEach(k=>{const d=data.days[k],w=(d.water||[]).reduce((a,b)=>a+b,0);const el=document.createElement('div');el.className='food-item';el.innerHTML=`<div><strong>${fmtDate(k)}</strong><div class="small">${(d.foods||[]).length} food entries · ${w} oz water</div></div><div>${totalCal(d)} cal</div><div>${d.weight?d.weight+' lb':'—'}</div>`;box.appendChild(el)})}
+let range=30;document.querySelectorAll('.range').forEach(b=>b.onclick=()=>{range=+b.dataset.range;renderTrends()});
+function renderTrends(){const cutoff=new Date();cutoff.setDate(cutoff.getDate()-range+1);const rows=Object.keys(data.days).sort().filter(k=>range>90000||new Date(k+'T12:00:00')>=cutoff).map(k=>({k,...data.days[k]}));const withFood=rows.filter(r=>(r.foods||[]).length);document.getElementById('avgCalories').textContent=withFood.length?Math.round(withFood.reduce((s,r)=>s+totalCal(r),0)/withFood.length):'—';const weights=rows.filter(r=>r.weight);document.getElementById('weightChange').textContent=weights.length>1?((weights.at(-1).weight-weights[0].weight)>=0?'+':'')+(weights.at(-1).weight-weights[0].weight).toFixed(1)+' lb':'—';drawChart('weightChart',weights.map(r=>r.weight));drawChart('calChart',rows.map(r=>totalCal(r)||null));}
+function drawChart(id,vals){const c=document.getElementById(id),ctx=c.getContext('2d'),dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);const v=vals.filter(x=>x!=null);if(v.length<2){ctx.fillStyle='#9b7183';ctx.font='14px -apple-system';ctx.fillText('Add more data to see a trend.',12,28);return}const min=Math.min(...v),max=Math.max(...v),pad=18,span=max-min||1;ctx.strokeStyle='#d86b98';ctx.lineWidth=2;ctx.beginPath();let vi=0;vals.forEach((x,i)=>{if(x==null)return;const X=pad+(i/(Math.max(vals.length-1,1)))*(w-pad*2),Y=h-pad-((x-min)/span)*(h-pad*2);if(vi++===0)ctx.moveTo(X,Y);else ctx.lineTo(X,Y)});ctx.stroke();}
+function renderSettings(){document.getElementById('calTarget').value=data.settings.calTarget||''}
+document.getElementById('saveSettings').onclick=()=>{data.settings.calTarget=parseInt(document.getElementById('calTarget').value)||null;save();alert('Saved')}
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daily-tracker-backup-'+today+'.json';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const incoming=JSON.parse(r.result);Object.assign(data,incoming);save();renderAll();alert('Backup imported.')}catch{alert('That file could not be imported.')}};r.readAsText(f)}
+document.getElementById('clearBtn').onclick=()=>{if(confirm('Erase all local tracker data?')){localStorage.removeItem(KEY);location.reload()}}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');if(b.dataset.tab==='trends')setTimeout(renderTrends,50)})
+function renderAll(){renderToday();renderHistory();renderTrends();renderSettings();save()}renderAll();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body></html>
